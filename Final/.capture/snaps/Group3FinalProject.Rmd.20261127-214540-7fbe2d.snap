@@ -1,0 +1,29 @@
+# Import and inspect the data
+```{r import-clean}
+# load libraries
+library(tidyverse)
+library(lme4)
+
+# import data
+plants <- read.csv("https://raw.githubusercontent.com/28Nate28/BIOL343_Grou_3_Final_Project/refs/heads/main/plants.csv")
+cities <- read.csv("https://raw.githubusercontent.com/28Nate28/BIOL343_Grou_3_Final_Project/refs/heads/main/cities.csv")
+populations <- read.csv("https://raw.githubusercontent.com/28Nate28/BIOL343_Grou_3_Final_Project/refs/heads/main/populations.csv")
+
+# inspect data
+dim(plants)
+dim(cities)
+dim(populations)
+str(plants)
+str(cities)
+str(populations)
+summary(plants)
+summary(cities)
+summary(populations)
+#checks
+colSums(is.na(plants))
+colSums(is.na(populations))
+colSums(is.na(cities))
+sum(duplicated(plants$plant_id))
+sum(duplicated(populations$population))
+sum(duplicated(cities$city))
+```
